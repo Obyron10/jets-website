@@ -14,7 +14,7 @@ function Moments() {
         {moments.map(({ id, photo, alt, title, caption }) => (
           <figure className="moment" key={id}>
             {photo ? (
-              <img className="moment-photo" src={photo} alt={alt} loading="lazy" />
+              <img className="moment-photo" src={`${import.meta.env.BASE_URL}${photo.slice(1)}`} alt={alt} loading="lazy" />
             ) : (
               <div className="moment-photo moment-placeholder">Your photo here</div>
             )}
