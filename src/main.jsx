@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { moments } from './moments.js';
 import './styles.css';
 
+
+const profilePhoto = 'jetsprof.png';
+
 function Moments() {
   return (
     <section id="moments" className="moments" aria-labelledby="moments-title">
@@ -31,34 +34,34 @@ function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="topbar">
-        <div className="wrap topbar-inner">
-          <a className="wordmark" href="#main"><span aria-hidden="true" /> OWEN</a>
-          <nav aria-label="Main navigation"><a href="#why">Why the Jets</a><a href="#moments">My moments</a><a href="#project">The project</a></nav>
-        </div>
+        <p className="wrap chant"><span>J-E-T-S</span> Jets! Jets! Jets!</p>
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="field" aria-hidden="true"><div className="midfield" /></div>
           <div className="wrap hero-inner">
-            <p className="eyebrow">A note to the New York Jets</p>
-            <h1 id="hero-title">Built for<br /><em>Sundays.</em></h1>
-            <p className="intro">I'm Owen, a diehard Jets fan. I built this site to show how much it would mean to bring my work to the team I root for.</p>
-            <a className="button" href="#why">Why I want to join</a>
+            <div>
+              <h1 id="hero-title">Why I want to join the Jets</h1>
+              <p className="intro">I'm Owen Byron, a diehard Jets fan. I built this site to show how much it would mean to work for the team I love.</p>
+              <a className="button" href="#moments">See my Jets moments</a>
+            </div>
+            <div className="profile">
+              {profilePhoto ? (
+                <img src={`${import.meta.env.BASE_URL}photos/${encodeURIComponent(profilePhoto)}`} alt="Owen" />
+              ) : (
+                <div className="profile-placeholder">Your profile photo here</div>
+              )}
+            </div>
           </div>
         </section>
         <div className="wrap story">
           <section id="why" className="story-row">
-            <p className="eyebrow">Why the Jets</p>
-            <div><h2>I want to give back to the team I root for.</h2><p>As a fan, I know how much a Sunday can mean. I'd love to help create those moments for the people who make the Jets part of their lives, the same way I've made them part of mine.</p></div>
+            <div><h2>I want to give back to the team I love</h2><p>I have been a New York Jets fan since I was six. I grew up loving New York sports, and they are a part of who I am. Football, however, has always been the sport I love the most. My whole family are huge Jets fans, and being able to go to games and share moments with them has made this team even more special to me. This team has brought me countless memories, and has brought me close to a great community of loyal fans. I bleed green, so to be a part of this team in any capacity would be a dream come true.</p></div>
           </section>
           <Moments />
-          <section id="project" className="story-row">
-            <p className="eyebrow">The project</p>
-            <div><h2>A small site I made for this application.</h2><p>I used React to build a single page with a football-field motif and a layout that works on phones and desktops.</p></div>
-          </section>
         </div>
       </main>
-      <footer><div className="wrap footer-inner"><p>Thanks for taking a look.<br /><strong>Owen</strong></p><p>Personal application project</p></div></footer>
+      <footer aria-hidden="true" />
     </>
   );
 }
